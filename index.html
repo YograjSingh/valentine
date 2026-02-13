@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+
+        let cinemaIndex = 0;
+        const cinemaSlides = document.querySelectorAll(".cinema-slide");
+
+        function startCinema(){
+            cinemaSlides.forEach(slide => slide.classList.remove("active"));
+
+            cinemaIndex++;
+            if(cinemaIndex >= cinemaSlides.length){
+                cinemaIndex = 0;
+            }
+
+            cinemaSlides[cinemaIndex].classList.add("active");
+        }
+
+        setInterval(startCinema, 4000); // change every 4 sec
+    });
+</script>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentines Day ❤️</title>
+    <style>
+        /* ---------------- Body ---------------- */
+        body{
+            margin:0;
+            font-family:'Segoe UI',sans-serif;
+            background:radial-gradient(circle at top, #e62a2a,#000);
+            color:#fff;
+            text-align:center;
+            overflow-x:hidden;
+            cursor:pointer;
+            min-height:100vh;
+        }
+
+        /* ---------------- Lights ---------------- */
+        .lights{
+            position:fixed; inset:0; pointer-events:none;
+            background:
+                    radial-gradient(circle at 20% 30%,rgba(255,100,50,0.18),transparent 40%),
+                    radial-gradient(circle at 80% 40%,rgba(255,80,20,0.15),transparent 40%),
+                    radial-gradient(circle at 50% 80%,rgba(255,20,70,0.12),transparent 40%);
+            animation:flicker 6s infinite alternate;
+            z-index:1;
+        }
+        @keyframes flicker{from{opacity:.4}to{opacity:.8}}
+
+        /* ---------------- Headings & Messages ---------------- */
+        h1{
+            margin-top:8vh;
+            font-size:3rem;
+            animation:fadeIn 2s;
+            z-index:2;
+            position:relative;
+        }
+        .message{
+            max-width:90%;
+            margin:3vh auto;
+            font-size:1.3rem;
+            line-height:1.7;
+            min-height:130px;
+            z-index:2;
+            position:relative;
+        }
+
+        /* ---------------- Gallery ---------------- */
+        .gallery{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:2vw;
+            margin:4vh 2vw;
+            z-index:2;
+            position:relative;
+        }
+        .gallery img{
+            width:40vw;
+            max-width:220px;
+            height:auto;
+            object-fit:cover;
+            border-radius:20px;
+            box-shadow:0 0 25px rgba(255,180,120,.6);
+            animation:float 6s ease-in-out infinite;
+            cursor:pointer;
+        }
+        .gallery img:nth-child(2){animation-delay:2s}
+        .gallery img:nth-child(3){animation-delay:4s}
+        .gallery img:nth-child(4){animation-delay:1s}
+        .gallery img:nth-child(5){animation-delay:3s}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+        /* ---------------- Footer ---------------- */
+        .footer{
+            margin:6vh 0 4vh;
+            font-size:1.1rem;
+            opacity:0;
+            transition:opacity 2s;
+            z-index:2;
+            position:relative;
+        }
+        .hint{font-size:.9rem;opacity:.6;margin-top:10px}
+
+        /* ---------------- Hearts & Sparks ---------------- */
+        .heart,.spark{
+            position:fixed;
+            pointer-events:none;
+            animation:rise 2.5s ease-out forwards;
+            z-index:10;
+        }
+        .heart{color:pink;font-size:22px}
+        .spark{color:#ffd9b3;font-size:18px}
+        @keyframes rise{
+            from{transform:translateY(0) scale(1);opacity:1}
+            to{transform:translateY(-120px) scale(1.6);opacity:0}
+        }
+
+        /* ---------------- Fade ---------------- */
+        @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeAway{to{opacity:0;transform:scale(.8)}}
+        .fadeOut{animation:fadeAway 2s forwards}
+
+        /* ---------------- Letter Popup ---------------- */
+        #popup{
+            display:none;
+            position:fixed;
+            inset:0;
+            z-index:30;
+            background:rgba(0,0,0,.85);
+            align-items:center;
+            justify-content:center;
+        }
+        #letter{
+            background:#2b1206;
+            padding:45px 35px;
+            border-radius:30px;
+            max-width:90vw;
+            max-height:90vh;
+            overflow-y:auto;
+            box-shadow:0 0 50px rgba(255,180,120,.9);
+            animation:openLetter 1.2s ease;
+            position:relative;
+        }
+        @keyframes openLetter{
+            from{transform:scale(.7) rotateX(40deg);opacity:0}
+            to{transform:scale(1) rotateX(0);opacity:1}
+        }
+        .glow-name{
+            font-size:2.3rem;
+            color:#ffd6b0;
+            text-shadow:0 0 15px rgba(255,200,150,.9),0 0 30px rgba(255,160,120,.7);
+            animation:pulse 3s infinite;
+        }
+        @keyframes pulse{0%,100%{opacity:.8}50%{opacity:1}}
+        #whisper{
+            margin-top:18px;
+            font-size:1.1rem;
+            opacity:0;
+            font-style:italic;
+            color:#ffd9c2;
+            transition:opacity 2s;
+        }
+
+        /* ---------------- Waiting Dialog ---------------- */
+        #waitingDialog{
+            display:none;
+            position:fixed;
+            inset:0;
+            z-index:40;
+            background:rgba(0,0,0,0.88);
+            align-items:center;
+            justify-content:center;
+        }
+        .wait-box{
+            background:#2b1206;
+            padding:4vh 4vw;
+            border-radius:28px;
+            max-width:750px;
+            width:90%;
+            max-height:90vh;
+            overflow-y:auto;
+            box-shadow:0 0 60px rgba(255,180,120,.9);
+            animation:fadeIn 1.5s ease;
+            position:relative;
+        }
+        .wait-box h2{font-size:2.5rem;color:#ffd6b0}
+        .wait-box p{font-size:1.7rem;line-height:2;margin-top:2vh}
+        .wait-box div{font-size:1.5rem;margin-top:2.5vh}
+        .close-btn{
+            position:absolute;
+            top:-14px;
+            right:-14px;
+            background:#ffcfb0;
+            color:#000;
+            padding:8px 14px;
+            border-radius:50%;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        /* ---------------- Image Popup ---------------- */
+        #imgPopup{
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.9);
+            align-items:center;
+            justify-content:center;
+            z-index:50;
+        }
+        #imgPopup img{
+            max-width:90%;
+            max-height:90%;
+            border-radius:20px;
+            box-shadow:0 0 30px rgba(255,180,120,.8);
+            animation:fadeIn 0.5s ease;
+        }
+        #closeImgPopup{
+            position:absolute;
+            top:20px;
+            right:30px;
+            font-size:40px;
+            color:#fff;
+            cursor:pointer;
+        }
+
+        /* ---------------- Media Queries ---------------- */
+        @media(max-width:600px){
+            h1{font-size:2rem;margin-top:5vh}
+            .message{font-size:1rem;min-height:100px}
+            .gallery img{width:70vw;height:auto;}
+            .wait-box h2{font-size:2rem}
+            .wait-box p{font-size:1.2rem}
+            .wait-box div{font-size:1rem}
+            #letter .glow-name{font-size:1.8rem}
+            #letter p{font-size:1rem}
+            #whisper{font-size:.9rem}
+        }
+        .cinema-slider{
+            position:relative;
+            width:100%;
+            height:100vh;
+            overflow:hidden;
+        }
+
+        .cinema-slide{
+            position:absolute;
+            width:100%;
+            height:100%;
+            opacity:0;
+            transition:opacity 1.5s ease-in-out;
+        }
+
+        .cinema-slide.active{
+            opacity:1;
+            z-index:1;
+        }
+
+        .cinema-slide img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            animation:cinemaZoom 10s ease-in-out infinite;
+        }
+
+        @keyframes cinemaZoom{
+            0%{ transform:scale(1); }
+            100%{ transform:scale(1.15); }
+        }
+
+        .cinema-overlay{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            text-align:center;
+            color: #ff5959;
+            z-index:2;
+            background:rgba(0,0,0,0);
+            padding:20px 40px;
+            border-radius:12px;
+        }
+
+        .cinema-overlay h1{
+            font-size:3rem;
+            margin:0;
+        }
+
+        .cinema-overlay p{
+            font-size:1.4rem;
+        }
+    </style>
+</head>
+<body>
+<div class="lights"></div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/painda.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Happy 1st Valentines Day ❤️</h1>
+<div class="message" id="typewriter"></div>
+
+<section class="cinema-slider">
+    <div class="cinema-slide active">
+        <img src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/pic1.jpeg">
+    </div>
+    <div class="cinema-slide">
+        <img src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/pic2.jpeg">
+    </div>
+    <div class="cinema-slide">
+        <img src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/pic3.jpeg">
+    </div>
+    <div class="cinema-slide">
+        <img src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/pic4.jpeg">
+    </div>
+
+    <div class="cinema-overlay">
+        <h1>Yograj ❤️ Samreet</h1>
+        <p>Our Beautiful Journey Begins</p>
+    </div>
+</section>
+<div class="gallery">
+    <img src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/pic1.jpeg" alt="DSC06421" />
+    <img src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/pic2.jpeg" alt="DSC06478" />
+    <img src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/pic3.jpeg" alt="DSC02225" />
+    <img src="https://raw.githubusercontent.com/YograjSingh/marriage/main/yograj/pic4.jpeg" alt="DSC04892" />
+</div>
+<div class="footer" id="surprise">
+    With all my love,<br><strong>Yograj Singh</strong>
+    <div class="hint">Tap anywhere for love 💕</div><br><br>
+    <button id="openPopup" style="padding:14px 30px;border:none;border-radius:30px;font-size:1.1rem;background:#ffcfb0;cursor:pointer">Open My Love Letter 💌</button>
+</div>
+
+<!-- Letter -->
+<div id="popup">
+    <div id="letter">
+        <div class="glow-name">Samreet Kaur</div>
+        <p style="font-size:1.4rem;line-height:1.7;margin-top:25px">
+            💝 Happy First Valentine's day, My Love 💝<br><br>
+            From the moment we began this journey, you became my home, my safe place, and the greatest joy of my heart. Loving and being with you turns every ordinary day into a story I never want to continue forever, and I cannot imagine my life without you by my side.
+        </p>
+        <p style="font-size:1.6rem;margin-top:20px">💖 I love you — today, tomorrow, and always 💖</p>
+    </div>
+</div>
+
+<!-- Waiting Dialog -->
+<div id="waitingDialog">
+    <div class="wait-box">
+        <div class="close-btn" onclick="closeWaiting()">✕</div>
+        <h2>Samreet Kaur ✨</h2>
+        <p>
+            I’m eagerly waiting for the day to tie the knot with you
+        </p>
+        <div>— Yograj Singh ❤️</div>
+    </div>
+</div>
+
+<!-- Image Popup -->
+<div id="imgPopup">
+    <span id="closeImgPopup">&times;</span>
+    <img id="popupImg" src="" />
+</div>
+
+<script>
+    // Typewriter
+    const text="Every day with you has been a blessing, filling my life with love, laughter, and warmth. Even though distance has kept us apart this past year, my love for you has only grown stronger. You are my heart, my inspiration, and my forever.";
+    let i=0;const el=document.getElementById('typewriter');(function type(){if(i<text.length){el.innerHTML+=text.charAt(i++);setTimeout(type,40)}})();
+
+    // Music + hearts
+    const music=document.getElementById('bgMusic');let musicPlayed=false;
+    document.body.addEventListener('click',e=>{
+        if(!musicPlayed){music.play().catch(()=>{}); musicPlayed=true} // play on first click
+        for(let j=0;j<3;j++){
+            const h=document.createElement('div');h.className='heart';h.innerHTML='❤';
+            h.style.left=e.clientX+Math.random()*20+'px';
+            h.style.top=e.clientY+'px';
+            document.body.appendChild(h);setTimeout(()=>h.remove(),2500);
+            const s=document.createElement('div');s.className='spark';s.innerHTML='✨';
+            s.style.left=e.clientX+Math.random()*20+'px';
+            s.style.top=e.clientY+'px';
+            document.body.appendChild(s);setTimeout(()=>s.remove(),2500)
+        }
+    });
+
+    setTimeout(()=>{document.getElementById('surprise').style.opacity=1},7000);
+
+    // Letter + fireworks
+    const popup=document.getElementById('popup');
+    document.getElementById('openPopup').onclick=()=>{
+        popup.style.display='flex';
+        const fireInterval=setInterval(()=>{
+            for(let i=0;i<6;i++){
+                const fw=document.createElement('div');
+                fw.innerHTML=['🎆','✨','💖','❤','💫'][Math.floor(Math.random()*5)];
+                fw.style.position='fixed';
+                fw.style.left=Math.random()*window.innerWidth+'px';
+                fw.style.top=window.innerHeight+'px';
+                fw.style.fontSize=24+Math.random()*26+'px';
+                fw.style.zIndex=25;
+                fw.style.animation='rise 4s ease-out forwards';
+                document.body.appendChild(fw);
+                setTimeout(()=>fw.remove(),4000);
+            }
+        },200);
+
+        setTimeout(()=>{document.getElementById('whisper').style.opacity=0.9},10500);
+
+        setTimeout(()=>{
+            const letter=document.getElementById('letter');
+            for(let k=0;k<25;k++){
+                const kiss=document.createElement('div');
+                kiss.innerHTML=['💋','💖','❤','😍'][Math.floor(Math.random()*4)];
+                kiss.style.position='absolute';
+                kiss.style.left=Math.random()*90+'%';
+                kiss.style.top=Math.random()*90+'%';
+                kiss.style.fontSize='22px';
+                kiss.style.animation='rise 3s ease-out forwards';
+                letter.appendChild(kiss);
+                setTimeout(()=>kiss.remove(),3000);
+            }
+        },12000);
+
+        setTimeout(()=>{
+            document.getElementById('letter').classList.add('fadeOut');
+            setTimeout(()=>{popup.style.display='none'},2000);
+        },16000);
+
+        setTimeout(()=>{
+            clearInterval(fireInterval);
+            document.getElementById('waitingDialog').style.display='flex';
+        },22000);
+    };
+
+    function closeWaiting(){document.getElementById('waitingDialog').style.display='none';}
+
+    // Image Popup
+    const imgPopup = document.getElementById('imgPopup');
+    const popupImg = document.getElementById('popupImg');
+    const closeImgPopup = document.getElementById('closeImgPopup');
+
+    document.querySelectorAll('.gallery img').forEach(img => {
+        img.addEventListener('click', () => {
+            popupImg.src = img.src;
+            imgPopup.style.display = 'flex';
+        });
+    });
+
+    closeImgPopup.addEventListener('click', () => {imgPopup.style.display = 'none';});
+    imgPopup.addEventListener('click', (e) => {if(e.target===imgPopup) imgPopup.style.display='none';});
+</script>
+</body>
+</html>
